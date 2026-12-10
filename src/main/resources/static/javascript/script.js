@@ -1,41 +1,77 @@
-
-// TASK 1: Get HTML elements
-
 const searchButton = document.getElementById("searchButton");
+const cityInput = document.getElementById("cityInput");
+const weatherResult = document.getElementById("weatherResult");
 
 
-// TASK 2: Create searchWeather function
 
 async function searchWeather() {
 
-    // Get the city entered by the user
+
+    const city = cityInput.value.trim();
 
 
-    // Validate the input
+    if (city === "") {
+        weatherResult.textContent = "Please enter a city name.";
+        return;
+    }
+
+    try {
+
+        weatherResult.textContent = "Loading weather...";
+
+        // Send HTTP GET request to Java backend
+        const response = await fetch(
+            `/api/weather?city=${encodeURIComponent(city)}`
+        );
+
+        // Check if the request was successful
+        if (!response.ok) {
+            throw new Error("City not found or request failed.");
+        }
+
+        // Convert response into JSON
+        const data = await response.json();
+
+        // Get current weather information
+        const current = data.current;
+
+        // Display weather information
+        weatherResult.innerHTML = `
+            <h2>Weather in ${city}</h2>
+
+            <p>Temperature: ${current.temperature_2m} °C</p>
+
+            <p>Feels Like: ${current.apparent_temperature} °C</p>
+
+            <p>Humidity: ${current.relative_humidity_2m} %</p>
+
+            <p>Wind Speed: ${current.wind_speed_10m} km/h</p>
+
+            <p>Weather Code: ${current.weather_code}</p>
+
+            <p>Time: ${current.time}</p>
+        `;
+
+    } catch (error) {
 
 
-    // Send HTTP GET request to Java backend
-
-
-    // Convert response into JSON
-
-
-    // Display weather information
-
-
-    // Handle errors
-
+        weatherResult.textContent = error.message;
+    }
 }
 
 
-// TASK 3: Add click event listener
 
 searchButton.addEventListener("click", function() {
-
-    // Call searchWeather()
+    searchWeather();
 
 });
 
 
-// TASK 4: Allow users to search by pressing Enter
 
+cityInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        searchWeather();
+    }
+
+});

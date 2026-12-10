@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Java Spring Boot REST API - HTTP Methods Practice",
+    "description": "Practice GET, POST, PUT, PATCH and DELETE against the local Spring Boot example. Start the app first. The baseUrl variable defaults to http://localhost:8080.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - all users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "POST - create user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Nsovo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "GET - user by ID (change ID)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "PUT - replace/update name",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Updated Nsovo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "PATCH - partial update name",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Patched Nsovo\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "DELETE - user by ID",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    }
+  ]
+}
