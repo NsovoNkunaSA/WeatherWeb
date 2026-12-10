@@ -83,6 +83,14 @@ The main entry point of the application. It starts Spring Boot and the embedded 
 ### WeatherController.java
 Receives HTTP requests from the frontend, retrieves geographical coordinates through the Geocoding API, and fetches weather information through the Forecast API.
 
+### application.properties
+Contains application configuration, including the server port.
+
+Example:
+
+```properties
+server.port=8080
+```
 
 ## Frontend Components
 
@@ -109,7 +117,46 @@ The application first retrieves the geographical coordinates (latitude and longi
 
 No API key is required for non-commercial use under Open-Meteo's applicable terms.
 
+## How to Run the Project
 
+### Requirements
+
+- Java JDK 21 or later.
+- IntelliJ IDEA.
+- Maven.
+- Internet connection.
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/NsovoNkunaSA/WeatherWeb.git
+```
+
+2. Open the project in IntelliJ IDEA.
+
+3. Allow Maven to download the project dependencies.
+
+4. Navigate to Main.java.
+
+5. Run the application.
+
+6. Open your browser and visit:
+
+```text
+http://localhost:8080
+```
+
+7. Enter a city name and click the Search Weather button.
+
+## Example HTTP Request
+
+```http
+GET /api/weather?city=Johannesburg
+```
+
+The backend retrieves the weather information and returns a JSON response to the frontend.
 
 ## What I Learned
 
